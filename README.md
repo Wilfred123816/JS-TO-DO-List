@@ -26,7 +26,7 @@ Advanced Features
 - Task ID & Timestamps for each task
 
 Live Demo
-(https://wilfred123816.github.io/JS-TO-DO-List/)
+https://wilfred123816.github.io/JS-TO-DO-List/
 
 ## Installation
 
