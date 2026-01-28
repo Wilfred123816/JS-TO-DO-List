@@ -1,0 +1,101 @@
+/* Additional styles can be added here for modularity */
+
+/* Animation for task completion */
+@keyframes completeTask {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.task-complete-animation {
+    animation: completeTask 0.5s ease;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white !important;
+    }
+    
+    .container {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        padding: 20px !important;
+    }
+    
+    .input-section,
+    .filters,
+    .actions-section,
+    .instructions,
+    .edit-modal {
+        display: none !important;
+    }
+    
+    .task-actions {
+        display: none !important;
+    }
+    
+    .task-item {
+        break-inside: avoid;
+        border: 1px solid #ccc !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light: #1e293b;
+        --dark: #f8fafc;
+    }
+    
+    .container {
+        background: #0f172a;
+        color: white;
+    }
+    
+    .header h1, .task-text, .instructions h3 {
+        color: white;
+    }
+    
+    .task-item {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    
+    .task-item.completed {
+        background: #1e3a8a;
+    }
+    
+    #taskInput, #editInput {
+        background: #1e293b;
+        color: white;
+        border-color: #475569;
+    }
+    
+    .instructions {
+        background: #1e293b;
+    }
+}
+
+/* Accessibility improvements */
+.task-checkbox:focus,
+#taskInput:focus,
+#editInput:focus,
+button:focus {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #0000ff;
+        --secondary: #000080;
+        --success: #008000;
+        --danger: #ff0000;
+    }
+    
+    .task-item {
+        border-width: 3px;
+    }
+}
